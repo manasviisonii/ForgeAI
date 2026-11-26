@@ -1,0 +1,54 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/forgeai_project
+configfile: pyproject.toml
+testpaths: tests
+plugins: platformdirs-4.13.0, anyio-4.16.0
+collecting ... collected 43 items
+
+tests/test_core.py::test_loads_pdf_md_txt_csv_and_nested PASSED          [  2%]
+tests/test_core.py::test_corrupt_empty_and_unsupported_files_do_not_crash PASSED [  4%]
+tests/test_core.py::test_chunks_have_provenance_and_overlap PASSED       [  6%]
+tests/test_core.py::test_numeric_fact_extraction PASSED                  [  9%]
+tests/test_core.py::test_calculator_is_safe PASSED                       [ 11%]
+tests/test_core.py::test_toolbox_whitelist_validation_and_trace PASSED   [ 13%]
+tests/test_core.py::test_weather_tool_with_injected_http_and_errors PASSED [ 16%]
+tests/test_core.py::test_tool_timeout PASSED                             [ 18%]
+tests/test_core.py::test_host_allowlist_blocks_arbitrary_urls PASSED     [ 20%]
+tests/test_core.py::test_tool_selection_is_context_based_not_csv_presence PASSED [ 23%]
+tests/test_core.py::test_interview_at_most_five_and_unattended_defaults PASSED [ 25%]
+tests/test_core.py::test_interview_skips_questions_the_brief_already_answers PASSED [ 27%]
+tests/test_core.py::test_interview_uses_user_answers PASSED              [ 30%]
+tests/test_core.py::test_topic_extraction PASSED                         [ 32%]
+tests/test_core.py::test_groundability_flags_mismatched_brief_and_documents PASSED [ 34%]
+tests/test_core.py::test_groundability_ok_for_matching_brief PASSED      [ 37%]
+tests/test_core.py::test_agent_answers_with_citation_and_refuses PASSED  [ 39%]
+tests/test_core.py::test_citation_gate_only_retrieved_sources PASSED     [ 41%]
+tests/test_core.py::test_prompt_injection_inside_document_is_not_followed PASSED [ 44%]
+tests/test_core.py::test_generated_definition_is_loadable_and_valid PASSED [ 46%]
+tests/test_core.py::test_procurement_csv_and_calculator_tools_work_at_runtime PASSED [ 48%]
+tests/test_llm_paths.py::test_missing_ollama_is_detected_not_faked PASSED [ 51%]
+tests/test_llm_paths.py::test_json_retry_is_bounded_and_recovers PASSED  [ 53%]
+tests/test_llm_paths.py::test_full_factory_run_in_llm_mode PASSED        [ 55%]
+tests/test_pipeline.py::test_hr_agent_gets_no_calculator_weather_or_csv PASSED [ 58%]
+tests/test_pipeline.py::test_procurement_gets_only_needed_tools PASSED   [ 60%]
+tests/test_pipeline.py::test_eval_set_size_categories_and_provenance[hr] PASSED [ 62%]
+tests/test_pipeline.py::test_eval_set_size_categories_and_provenance[procurement] PASSED [ 65%]
+tests/test_pipeline.py::test_ground_truth_comes_from_source_documents[hr] PASSED [ 67%]
+tests/test_pipeline.py::test_ground_truth_comes_from_source_documents[procurement] PASSED [ 69%]
+tests/test_pipeline.py::test_optimizer_bounded_logged_and_same_eval_set[hr] PASSED [ 72%]
+tests/test_pipeline.py::test_optimizer_bounded_logged_and_same_eval_set[procurement] PASSED [ 74%]
+tests/test_pipeline.py::test_every_final_failure_is_categorised[hr] PASSED [ 76%]
+tests/test_pipeline.py::test_every_final_failure_is_categorised[procurement] PASSED [ 79%]
+tests/test_pipeline.py::test_artifacts_persisted_and_smoke_test_passed[hr] PASSED [ 81%]
+tests/test_pipeline.py::test_artifacts_persisted_and_smoke_test_passed[procurement] PASSED [ 83%]
+tests/test_pipeline.py::test_report_does_not_claim_llm_when_none_used PASSED [ 86%]
+tests/test_pipeline.py::test_judge_deterministic_checks PASSED           [ 88%]
+tests/test_pipeline.py::test_judge_reports_lexical_mode_without_llm PASSED [ 90%]
+tests/test_pipeline.py::test_unseen_brief_and_folder_end_to_end PASSED   [ 93%]
+tests/test_pipeline.py::test_blocked_when_brief_and_docs_mismatch PASSED [ 95%]
+tests/test_pipeline.py::test_fact_poor_prose_still_yields_all_eval_categories PASSED [ 97%]
+tests/test_pipeline.py::test_tool_served_capabilities_are_not_demanded_from_documents PASSED [100%]
+
+============================== 43 passed in 2.82s ==============================
