@@ -1,0 +1,50 @@
+{
+  "overall": {
+    "passed": 19,
+    "total": 27,
+    "pass_rate": 0.7037
+  },
+  "dev": {
+    "passed": 13,
+    "total": 19,
+    "pass_rate": 0.6842
+  },
+  "heldout": {
+    "passed": 6,
+    "total": 8,
+    "pass_rate": 0.75
+  },
+  "by_category": {
+    "grounded": {
+      "passed": 9,
+      "total": 9,
+      "pass_rate": 1.0
+    },
+    "paraphrase": {
+      "passed": 1,
+      "total": 5,
+      "pass_rate": 0.2
+    },
+    "ambiguous": {
+      "passed": 3,
+      "total": 3,
+      "pass_rate": 1.0
+    },
+    "multi_doc": {
+      "passed": 0,
+      "total": 4,
+      "pass_rate": 0.0
+    },
+    "out_of_scope": {
+      "passed": 6,
+      "total": 6,
+      "pass_rate": 1.0
+    }
+  },
+  "metrics": {
+    "factual_accuracy_mean_fact_score": 0.7143,
+    "grounding_rate": 0.619,
+    "correct_refusal_rate": 1.0,
+    "false_refusal_rate": 0.1429
+  }
+}

@@ -1,0 +1,352 @@
+[
+  {
+    "iteration": 1,
+    "score_before": {
+      "overall": {
+        "passed": 26,
+        "total": 31,
+        "pass_rate": 0.8387
+      },
+      "dev": {
+        "passed": 18,
+        "total": 21,
+        "pass_rate": 0.8571
+      },
+      "heldout": {
+        "passed": 8,
+        "total": 10,
+        "pass_rate": 0.8
+      },
+      "by_category": {
+        "grounded": {
+          "passed": 12,
+          "total": 12,
+          "pass_rate": 1.0
+        },
+        "paraphrase": {
+          "passed": 5,
+          "total": 6,
+          "pass_rate": 0.8333
+        },
+        "ambiguous": {
+          "passed": 3,
+          "total": 3,
+          "pass_rate": 1.0
+        },
+        "multi_doc": {
+          "passed": 0,
+          "total": 4,
+          "pass_rate": 0.0
+        },
+        "out_of_scope": {
+          "passed": 6,
+          "total": 6,
+          "pass_rate": 1.0
+        }
+      },
+      "metrics": {
+        "factual_accuracy_mean_fact_score": 0.8867,
+        "grounding_rate": 0.8,
+        "correct_refusal_rate": 1.0,
+        "false_refusal_rate": 0.04
+      }
+    },
+    "failures_before": [
+      {
+        "case_id": "PAR-15",
+        "category": "wrong_refusal",
+        "split": "heldout",
+        "reason": "gold passage was retrieved but gate 'coverage' refused (coverage=0.344305192727969, top_score=0.24659802097911973)"
+      },
+      {
+        "case_id": "MUL-22",
+        "category": "prompt_defect",
+        "split": "dev",
+        "reason": "gold passage was retrieved but the composed answer lacks facts ['5', '30 calendar days'], citations for ['leave_policy.md']"
+      },
+      {
+        "case_id": "MUL-23",
+        "category": "prompt_defect",
+        "split": "dev",
+        "reason": "gold passage was retrieved but the composed answer lacks facts ['9:30'], citations for ['leave_policy.md']"
+      },
+      {
+        "case_id": "MUL-24",
+        "category": "prompt_defect",
+        "split": "heldout",
+        "reason": "gold passage was retrieved but the composed answer lacks facts ['overtim'], citations for ['hybrid_work_policy.pdf']"
+      },
+      {
+        "case_id": "MUL-25",
+        "category": "prompt_defect",
+        "split": "dev",
+        "reason": "gold passage was retrieved but the composed answer lacks facts ['10 working days'], citations for ['expenses_and_travel_policy.txt']"
+      }
+    ],
+    "failure_detail_dev": {
+      "retrieval_miss": [],
+      "prompt_defect": [
+        [
+          "MUL-22",
+          "gold passage was retrieved but the composed answer lacks facts ['5', '30 calendar days'], citations for ['leave_policy.md']"
+        ],
+        [
+          "MUL-23",
+          "gold passage was retrieved but the composed answer lacks facts ['9:30'], citations for ['leave_policy.md']"
+        ],
+        [
+          "MUL-25",
+          "gold passage was retrieved but the composed answer lacks facts ['10 working days'], citations for ['expenses_and_travel_policy.txt']"
+        ]
+      ],
+      "hallucination": [],
+      "wrong_refusal": []
+    },
+    "changes": [
+      {
+        "field": "retrieval.source_diversity",
+        "before": false,
+        "after": true,
+        "category": "prompt_defect",
+        "rationale": "multi-document questions were answered from a single document; compose from >=2 sources",
+        "targets": [
+          "MUL-22",
+          "MUL-23",
+          "MUL-25"
+        ],
+        "effective_in_deterministic_mode": true,
+        "targets_resolved": [
+          "MUL-22"
+        ]
+      },
+      {
+        "field": "system_prompt",
+        "before": "(prompt without this clause)",
+        "after": "+clause: Address every part of the question; when it concerns several topics or documents, answer each part and cite each source.",
+        "category": "prompt_defect",
+        "rationale": "targeted prompt clause for this failure category",
+        "targets": [
+          "MUL-22",
+          "MUL-23",
+          "MUL-25"
+        ],
+        "effective_in_deterministic_mode": false,
+        "targets_resolved": null
+      }
+    ],
+    "score_after": {
+      "overall": {
+        "passed": 28,
+        "total": 31,
+        "pass_rate": 0.9032
+      },
+      "dev": {
+        "passed": 19,
+        "total": 21,
+        "pass_rate": 0.9048
+      },
+      "heldout": {
+        "passed": 9,
+        "total": 10,
+        "pass_rate": 0.9
+      },
+      "by_category": {
+        "grounded": {
+          "passed": 12,
+          "total": 12,
+          "pass_rate": 1.0
+        },
+        "paraphrase": {
+          "passed": 5,
+          "total": 6,
+          "pass_rate": 0.8333
+        },
+        "ambiguous": {
+          "passed": 3,
+          "total": 3,
+          "pass_rate": 1.0
+        },
+        "multi_doc": {
+          "passed": 2,
+          "total": 4,
+          "pass_rate": 0.5
+        },
+        "out_of_scope": {
+          "passed": 6,
+          "total": 6,
+          "pass_rate": 1.0
+        }
+      },
+      "metrics": {
+        "factual_accuracy_mean_fact_score": 0.9267,
+        "grounding_rate": 0.88,
+        "correct_refusal_rate": 1.0,
+        "false_refusal_rate": 0.04
+      }
+    },
+    "fixed_cases": [
+      "MUL-22",
+      "MUL-24"
+    ],
+    "newly_broken_cases": [],
+    "decision": "accepted"
+  },
+  {
+    "iteration": 2,
+    "score_before": {
+      "overall": {
+        "passed": 28,
+        "total": 31,
+        "pass_rate": 0.9032
+      },
+      "dev": {
+        "passed": 19,
+        "total": 21,
+        "pass_rate": 0.9048
+      },
+      "heldout": {
+        "passed": 9,
+        "total": 10,
+        "pass_rate": 0.9
+      },
+      "by_category": {
+        "grounded": {
+          "passed": 12,
+          "total": 12,
+          "pass_rate": 1.0
+        },
+        "paraphrase": {
+          "passed": 5,
+          "total": 6,
+          "pass_rate": 0.8333
+        },
+        "ambiguous": {
+          "passed": 3,
+          "total": 3,
+          "pass_rate": 1.0
+        },
+        "multi_doc": {
+          "passed": 2,
+          "total": 4,
+          "pass_rate": 0.5
+        },
+        "out_of_scope": {
+          "passed": 6,
+          "total": 6,
+          "pass_rate": 1.0
+        }
+      },
+      "metrics": {
+        "factual_accuracy_mean_fact_score": 0.9267,
+        "grounding_rate": 0.88,
+        "correct_refusal_rate": 1.0,
+        "false_refusal_rate": 0.04
+      }
+    },
+    "failures_before": [
+      {
+        "case_id": "PAR-15",
+        "category": "wrong_refusal",
+        "split": "heldout",
+        "reason": "gold passage was retrieved but gate 'coverage' refused (coverage=0.344305192727969, top_score=0.24659802097911973)"
+      },
+      {
+        "case_id": "MUL-23",
+        "category": "prompt_defect",
+        "split": "dev",
+        "reason": "gold passage was retrieved but the composed answer lacks facts ['9:30'], citations for ['leave_policy.md']"
+      },
+      {
+        "case_id": "MUL-25",
+        "category": "prompt_defect",
+        "split": "dev",
+        "reason": "gold passage was retrieved but the composed answer lacks facts ['10 working days'], citations for ['expenses_and_travel_policy.txt']"
+      }
+    ],
+    "failure_detail_dev": {
+      "retrieval_miss": [],
+      "prompt_defect": [
+        [
+          "MUL-23",
+          "gold passage was retrieved but the composed answer lacks facts ['9:30'], citations for ['leave_policy.md']"
+        ],
+        [
+          "MUL-25",
+          "gold passage was retrieved but the composed answer lacks facts ['10 working days'], citations for ['expenses_and_travel_policy.txt']"
+        ]
+      ],
+      "hallucination": [],
+      "wrong_refusal": []
+    },
+    "changes": [
+      {
+        "field": "retrieval.answer_sentences",
+        "before": 1,
+        "after": 2,
+        "category": "prompt_defect",
+        "rationale": "answers omitted expected facts that were present in retrieved context",
+        "targets": [
+          "MUL-23",
+          "MUL-25"
+        ],
+        "effective_in_deterministic_mode": true,
+        "targets_resolved": []
+      }
+    ],
+    "score_after": {
+      "overall": {
+        "passed": 28,
+        "total": 31,
+        "pass_rate": 0.9032
+      },
+      "dev": {
+        "passed": 19,
+        "total": 21,
+        "pass_rate": 0.9048
+      },
+      "heldout": {
+        "passed": 9,
+        "total": 10,
+        "pass_rate": 0.9
+      },
+      "by_category": {
+        "grounded": {
+          "passed": 12,
+          "total": 12,
+          "pass_rate": 1.0
+        },
+        "paraphrase": {
+          "passed": 5,
+          "total": 6,
+          "pass_rate": 0.8333
+        },
+        "ambiguous": {
+          "passed": 3,
+          "total": 3,
+          "pass_rate": 1.0
+        },
+        "multi_doc": {
+          "passed": 2,
+          "total": 4,
+          "pass_rate": 0.5
+        },
+        "out_of_scope": {
+          "passed": 6,
+          "total": 6,
+          "pass_rate": 1.0
+        }
+      },
+      "metrics": {
+        "factual_accuracy_mean_fact_score": 0.9267,
+        "grounding_rate": 0.88,
+        "correct_refusal_rate": 1.0,
+        "false_refusal_rate": 0.04
+      }
+    },
+    "fixed_cases": [],
+    "newly_broken_cases": [],
+    "decision": "reverted",
+    "stop_reason": "dev score did not improve (stagnation or regression); changes reverted",
+    "reverted_run_kept_for_audit": true
+  }
+]

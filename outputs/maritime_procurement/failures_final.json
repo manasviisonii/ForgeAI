@@ -1,0 +1,11 @@
+[
+  {
+    "case_id": "MUL-19",
+    "category": "prompt_defect",
+    "split": "dev",
+    "reason": "gold passage was retrieved but the composed answer lacks facts ['0'], citations for ['urgent_orders_and_logistics.txt']",
+    "category_of_case": "multi_doc",
+    "question": "What is the lead time of Purifier O-ring kit, and separately what is stated about lead time shown?",
+    "answer": "part_id: SP-1021; description: Purifier O-ring kit; category: Purification; supplier: Hanseatic Marine Parts; unit_price_usd: 95.00; lead_time_days: 5; stock_qty: 60; min_order_qty: 5; criticality: Routine"
+  }
+]

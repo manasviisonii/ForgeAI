@@ -1,0 +1,118 @@
+{
+  "changes": [
+    {
+      "field": "retrieval.answer_sentences",
+      "before": 1,
+      "after": 2,
+      "category": "prompt_defect",
+      "rationale": "answers omitted expected facts that were present in retrieved context",
+      "targets": [
+        "MUL-19"
+      ],
+      "effective_in_deterministic_mode": true,
+      "targets_resolved": []
+    }
+  ],
+  "decision": "reverted",
+  "stop_reason": "dev score did not improve (stagnation or regression); changes reverted",
+  "score_before": {
+    "overall": {
+      "passed": 26,
+      "total": 27,
+      "pass_rate": 0.963
+    },
+    "dev": {
+      "passed": 18,
+      "total": 19,
+      "pass_rate": 0.9474
+    },
+    "heldout": {
+      "passed": 8,
+      "total": 8,
+      "pass_rate": 1.0
+    },
+    "by_category": {
+      "grounded": {
+        "passed": 9,
+        "total": 9,
+        "pass_rate": 1.0
+      },
+      "paraphrase": {
+        "passed": 5,
+        "total": 5,
+        "pass_rate": 1.0
+      },
+      "ambiguous": {
+        "passed": 3,
+        "total": 3,
+        "pass_rate": 1.0
+      },
+      "multi_doc": {
+        "passed": 3,
+        "total": 4,
+        "pass_rate": 0.75
+      },
+      "out_of_scope": {
+        "passed": 6,
+        "total": 6,
+        "pass_rate": 1.0
+      }
+    },
+    "metrics": {
+      "factual_accuracy_mean_fact_score": 0.9762,
+      "grounding_rate": 0.9524,
+      "correct_refusal_rate": 1.0,
+      "false_refusal_rate": 0.0
+    }
+  },
+  "score_after": {
+    "overall": {
+      "passed": 26,
+      "total": 27,
+      "pass_rate": 0.963
+    },
+    "dev": {
+      "passed": 18,
+      "total": 19,
+      "pass_rate": 0.9474
+    },
+    "heldout": {
+      "passed": 8,
+      "total": 8,
+      "pass_rate": 1.0
+    },
+    "by_category": {
+      "grounded": {
+        "passed": 9,
+        "total": 9,
+        "pass_rate": 1.0
+      },
+      "paraphrase": {
+        "passed": 5,
+        "total": 5,
+        "pass_rate": 1.0
+      },
+      "ambiguous": {
+        "passed": 3,
+        "total": 3,
+        "pass_rate": 1.0
+      },
+      "multi_doc": {
+        "passed": 3,
+        "total": 4,
+        "pass_rate": 0.75
+      },
+      "out_of_scope": {
+        "passed": 6,
+        "total": 6,
+        "pass_rate": 1.0
+      }
+    },
+    "metrics": {
+      "factual_accuracy_mean_fact_score": 0.9762,
+      "grounding_rate": 0.9524,
+      "correct_refusal_rate": 1.0,
+      "false_refusal_rate": 0.0
+    }
+  }
+}

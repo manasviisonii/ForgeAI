@@ -1,0 +1,25 @@
+part_id,description,category,supplier,unit_price_usd,lead_time_days,stock_qty,min_order_qty,criticality
+SP-1001,Fuel injector nozzle for MAN B&W 6S50ME,Engine,Hanseatic Marine Parts,1850.00,21,6,1,Critical
+SP-1002,Piston ring set for MAN B&W 6S50ME,Engine,Hanseatic Marine Parts,2400.00,28,3,1,Critical
+SP-1003,Turbocharger cartridge assembly,Engine,Nordwave Technical,9800.00,45,1,1,Critical
+SP-1004,Cylinder liner for auxiliary diesel generator,Engine,Nordwave Technical,3150.00,35,2,1,Critical
+SP-1005,Lube oil filter element,Filtration,Hanseatic Marine Parts,64.50,7,120,10,Routine
+SP-1006,Fuel oil filter cartridge,Filtration,Hanseatic Marine Parts,48.00,7,150,10,Routine
+SP-1007,Centrifugal separator disc stack,Purification,Nordwave Technical,4200.00,30,2,1,Critical
+SP-1008,Seawater pump mechanical seal,Pumps,Nordwave Technical,385.00,14,18,2,Important
+SP-1009,Bilge pump impeller,Pumps,Hanseatic Marine Parts,520.00,18,7,1,Important
+SP-1010,Fire pump coupling,Pumps,Aegir Safety Supplies,740.00,20,4,1,Critical
+SP-1011,Lifeboat release hook,Safety,Aegir Safety Supplies,1290.00,25,5,2,Critical
+SP-1012,Immersion suit adult size L,Safety,Aegir Safety Supplies,310.00,10,40,5,Routine
+SP-1013,Fixed CO2 fire system discharge nozzle,Safety,Aegir Safety Supplies,265.00,16,12,2,Critical
+SP-1014,Radar magnetron X-band,Navigation,Nordwave Technical,3600.00,32,1,1,Critical
+SP-1015,Gyrocompass repeater unit,Navigation,Nordwave Technical,2150.00,27,0,1,Important
+SP-1016,Echo sounder transducer,Navigation,Nordwave Technical,1480.00,22,3,1,Important
+SP-1017,Hydraulic hose 3/4 inch 10 metre,Deck,Hanseatic Marine Parts,215.00,9,25,2,Routine
+SP-1018,Mooring winch brake band,Deck,Hanseatic Marine Parts,1120.00,24,4,1,Important
+SP-1019,Anchor chain shackle 52 mm,Deck,Hanseatic Marine Parts,430.00,12,15,2,Routine
+SP-1020,Boiler burner nozzle,Boilers,Hanseatic Marine Parts,690.00,19,0,2,Important
+SP-1021,Purifier O-ring kit,Purification,Hanseatic Marine Parts,95.00,5,60,5,Routine
+SP-1022,Air compressor valve plate,Compressors,Nordwave Technical,880.00,17,6,1,Important
+SP-1023,Engine room LED light fitting,Electrical,Aegir Safety Supplies,72.00,6,90,10,Routine
+SP-1024,Emergency generator starter motor,Electrical,Nordwave Technical,1950.00,29,2,1,Critical

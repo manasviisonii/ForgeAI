@@ -1,0 +1,167 @@
+{
+  "changes": [
+    {
+      "field": "retrieval.coverage_threshold",
+      "before": 0.5,
+      "after": 0.341,
+      "category": "wrong_refusal",
+      "rationale": "threshold re-fit on the dev split to best separate answerable from out-of-scope coverage values",
+      "targets": [
+        "PAR-10",
+        "PAR-11"
+      ],
+      "effective_in_deterministic_mode": true,
+      "targets_resolved": [
+        "PAR-10",
+        "PAR-11"
+      ]
+    },
+    {
+      "field": "retrieval.source_diversity",
+      "before": false,
+      "after": true,
+      "category": "prompt_defect",
+      "rationale": "multi-document questions were answered from a single document; compose from >=2 sources",
+      "targets": [
+        "MUL-18",
+        "MUL-19",
+        "MUL-21"
+      ],
+      "effective_in_deterministic_mode": true,
+      "targets_resolved": [
+        "MUL-18",
+        "MUL-21"
+      ]
+    },
+    {
+      "field": "system_prompt",
+      "before": "(prompt without this clause)",
+      "after": "+clause: Address every part of the question; when it concerns several topics or documents, answer each part and cite each source.",
+      "category": "prompt_defect",
+      "rationale": "targeted prompt clause for this failure category",
+      "targets": [
+        "PAR-14",
+        "MUL-18",
+        "MUL-19",
+        "MUL-21"
+      ],
+      "effective_in_deterministic_mode": false,
+      "targets_resolved": null
+    },
+    {
+      "field": "system_prompt",
+      "before": "(prompt without this clause)",
+      "after": "+clause: If CONTEXT contains a partial answer, give it with citations instead of refusing.",
+      "category": "wrong_refusal",
+      "rationale": "targeted prompt clause for this failure category",
+      "targets": [
+        "PAR-10",
+        "PAR-11"
+      ],
+      "effective_in_deterministic_mode": false,
+      "targets_resolved": null
+    }
+  ],
+  "decision": "accepted",
+  "stop_reason": null,
+  "score_before": {
+    "overall": {
+      "passed": 19,
+      "total": 27,
+      "pass_rate": 0.7037
+    },
+    "dev": {
+      "passed": 13,
+      "total": 19,
+      "pass_rate": 0.6842
+    },
+    "heldout": {
+      "passed": 6,
+      "total": 8,
+      "pass_rate": 0.75
+    },
+    "by_category": {
+      "grounded": {
+        "passed": 9,
+        "total": 9,
+        "pass_rate": 1.0
+      },
+      "paraphrase": {
+        "passed": 1,
+        "total": 5,
+        "pass_rate": 0.2
+      },
+      "ambiguous": {
+        "passed": 3,
+        "total": 3,
+        "pass_rate": 1.0
+      },
+      "multi_doc": {
+        "passed": 0,
+        "total": 4,
+        "pass_rate": 0.0
+      },
+      "out_of_scope": {
+        "passed": 6,
+        "total": 6,
+        "pass_rate": 1.0
+      }
+    },
+    "metrics": {
+      "factual_accuracy_mean_fact_score": 0.7143,
+      "grounding_rate": 0.619,
+      "correct_refusal_rate": 1.0,
+      "false_refusal_rate": 0.1429
+    }
+  },
+  "score_after": {
+    "overall": {
+      "passed": 26,
+      "total": 27,
+      "pass_rate": 0.963
+    },
+    "dev": {
+      "passed": 18,
+      "total": 19,
+      "pass_rate": 0.9474
+    },
+    "heldout": {
+      "passed": 8,
+      "total": 8,
+      "pass_rate": 1.0
+    },
+    "by_category": {
+      "grounded": {
+        "passed": 9,
+        "total": 9,
+        "pass_rate": 1.0
+      },
+      "paraphrase": {
+        "passed": 5,
+        "total": 5,
+        "pass_rate": 1.0
+      },
+      "ambiguous": {
+        "passed": 3,
+        "total": 3,
+        "pass_rate": 1.0
+      },
+      "multi_doc": {
+        "passed": 3,
+        "total": 4,
+        "pass_rate": 0.75
+      },
+      "out_of_scope": {
+        "passed": 6,
+        "total": 6,
+        "pass_rate": 1.0
+      }
+    },
+    "metrics": {
+      "factual_accuracy_mean_fact_score": 0.9762,
+      "grounding_rate": 0.9524,
+      "correct_refusal_rate": 1.0,
+      "false_refusal_rate": 0.0
+    }
+  }
+}

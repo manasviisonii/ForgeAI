@@ -1,0 +1,18 @@
+Metadata-Version: 2.4
+Name: forgeai
+Version: 1.0.0
+Summary: ForgeAI - the agent that builds agents
+Requires-Python: >=3.10
+Requires-Dist: pydantic>=2.5
+Requires-Dist: scikit-learn>=1.3
+Requires-Dist: numpy
+Requires-Dist: pymupdf>=1.23
+Requires-Dist: requests
+Requires-Dist: pandas
+Provides-Extra: ui
+Requires-Dist: streamlit>=1.50; extra == "ui"
+Provides-Extra: dense
+Requires-Dist: sentence-transformers; extra == "dense"
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Requires-Dist: reportlab; extra == "dev"

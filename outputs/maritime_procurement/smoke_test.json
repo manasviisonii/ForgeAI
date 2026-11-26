@@ -1,0 +1,57 @@
+{
+  "loaded_from": "/home/claude/forgeai_project/outputs/maritime_procurement/agent_package/agent.json",
+  "grounded_question": "What does the policy say about Purchase orders above and technical superintendent?",
+  "grounded_response": {
+    "question": "What does the policy say about Purchase orders above and technical superintendent?",
+    "answer": "Purchase orders above $2,000 and up to $10,000 require approval from the technical superintendent.",
+    "refused": false,
+    "refusal_reason": null,
+    "citations": [
+      {
+        "source": "procurement_policy.md",
+        "page": 1,
+        "quote": "Purchase orders above $2,000 and up to $10,000 require approval from the technical superintendent."
+      }
+    ],
+    "retrieved": [
+      {
+        "id": "procurement_policy.md#p1-1",
+        "doc": "procurement_policy.md",
+        "page": 1,
+        "score": 0.448
+      },
+      {
+        "id": "procurement_policy.md#p1-3",
+        "doc": "procurement_policy.md",
+        "page": 1,
+        "score": 0.2707
+      },
+      {
+        "id": "supplier_terms_agreement.pdf#p1-5",
+        "doc": "supplier_terms_agreement.pdf",
+        "page": 1,
+        "score": 0.1931
+      }
+    ],
+    "coverage": 0.732,
+    "top_score": 0.448,
+    "tool_trace": [
+      {
+        "tool": "csv_lookup",
+        "args": {
+          "query": "What does the policy say about Purchase orders above and technical superintendent?",
+          "max_rows": 3
+        },
+        "ok": true,
+        "result": [],
+        "error": null,
+        "duration_ms": 0.7
+      }
+    ],
+    "mode": "extractive",
+    "latency_ms": 3.1
+  },
+  "grounded_has_citation": true,
+  "out_of_scope_question": "What is the policy on ballast water treatment certification?",
+  "out_of_scope_refused": true
+}

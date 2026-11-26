@@ -1,0 +1,16 @@
+{
+  "n_cases": 27,
+  "mode": "deterministic_templates_v1",
+  "dropped": {
+    "not_unique": 1
+  },
+  "prompt_sha256": "a43ee7700313626b",
+  "by_category": {
+    "grounded": 9,
+    "paraphrase": 5,
+    "ambiguous": 3,
+    "multi_doc": 4,
+    "out_of_scope": 6
+  },
+  "warnings": []
+}

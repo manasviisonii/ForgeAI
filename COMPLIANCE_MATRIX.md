@@ -1,0 +1,23 @@
+# Compliance matrix (honest self-review against the OceanAI assignment)
+
+Legend: ✅ implemented and verified here · 🟡 partial / verified only in part · ❌ not done.
+"Verified" = exercised by the 43 tests (`TEST_OUTPUT.txt`) and/or the committed demo runs, in **deterministic mode** (no Ollama in the build sandbox).
+
+| # | Requirement | Status | Evidence | Honest gaps |
+|---|---|---|---|---|
+| 1 | Intake interview (≤5 Q, structured requirements, `--unattended`) | ✅ | `interviewer.py`; `test_interview_*`; `requirements.json` in both demos; UI interview panel with editable answers | LLM-drafted requirements path only protocol-tested (fake server). Questions are skipped when the brief already answers them, so often only 3 are asked. |
+| 2 | Groundability guard (flag at requirements stage, refuse at runtime) | ✅/🟡 | `groundability.py`; mismatch tests (HR brief on procurement docs → **blocked**, `BLOCKED.md`; partial mismatch → unsupported topic → must-refuse); runtime abstention gate + OOS eval cases | Lexical + small generic synonym table; not semantic. Three false positives were found and fixed during testing; others will exist. `--force`/UI override provided. |
+| 3 | Agent generator (system prompt, chunking, retrieval, whitelisted tools, output contract) | ✅/🟡 | `generator.py`; `agent.json` loads via `Agent.from_package`; tool tests (HR = none, procurement = `csv_lookup`+`calculator`, CSV alone doesn't attach) | In the committed runs the system prompt is **template-rendered**, not model-drafted (no LLM available). LLM drafting is implemented and protocol-tested only. |
+| 4 | Eval generator (≥20, programmatic, 4 case types, provenance, no circularity) | ✅ | `evaluation.py`; 31 (HR) and 27 (procurement) cases; provenance per case with source sentence/chunk/prompt hash; test checks every gold sentence exists verbatim in the source docs; unseen/fact-poor folders still yield all categories | Deterministic questions are template-phrased and sometimes awkward; quality filter biases toward lexically resolvable questions; paraphrase synonym map is generic but small. LLM phrasing protocol-tested only. |
+| 5 | Judge (per-case, hybrid, bias defences) | ✅/🟡 | `judge.py`; deterministic numeric/unit/citation/refusal checks tested; judge mode printed in every report ("NOT ACTIVE" offline) | The LLM semantic judge (order-swapped, per-fact) was **never run with a real model** and never validated against humans. Offline "semantic" = lexical stems, labelled as such. |
+| 6 | Critic-optimizer (4 categories, targeted fixes, ≤3 iters, logs) | ✅ | `optimizer.py`; `iteration_log.json`, per-iteration `changes.json`, reverts on non-improvement (seen in both demos), stagnation stop, dev/held-out split | Fixes are parameter/prompt-clause edits only. Prompt clauses have no effect offline and no credit is claimed. Small n ⇒ one-case differences are noise. |
+| 7 | Honest reporting | ✅ | `REPORT.md` per run: mode box, scorecards, changes with before/after, remaining failures with reasons, limitations, reproduction command; `evidence_passport.json` | Unknown generalisation is stated, not quantified. |
+| 8 | Runnable product (generic runner) | ✅ | CLI `forgeai chat`, Streamlit chat tab; smoke test loads the written package from disk; citations + explicit refusals shown | No multi-turn memory. |
+| 9 | Two complete demos committed | ✅/🟡 | `outputs/hr_policy/`, `outputs/maritime_procurement/` with every artifact; tool-minimality tests | Runs are **offline/deterministic**. The "full open-model" demo has not been executed here — do it on your Mac with Ollama and compare. |
+| – | Tool registry (3–4 tools, validation, timeouts, traces) | ✅ | `tools.py`; calculator injection tests; weather tested with injected HTTP + error + timeout + host allow-list | **Live** Open-Meteo call not exercised (no verified internet in sandbox). |
+| – | Streamlit dashboard | ✅ | `app.py`; driven end-to-end with Streamlit AppTest (load run, chat, inspect→interview→build) with no exceptions | Not visually reviewed in a browser; charts are real data only. |
+| – | Security (untrusted docs, citation gate) | ✅ | injection-in-document test; citation-gate test | — |
+| – | Reproducibility | ✅ | identical eval/scorecard hashes across `PYTHONHASHSEED` 1–3; clean-venv install + 43 tests pass | — |
+| S | Stretch: human checkpoint, UI | ✅ | editable interview answers in UI | Not hosted. |
+| S | Stretch: prompt tournament, budget, baseline-vs-human, regression mode, hosting | ❌ | — | Not attempted. |
+| – | Dense embeddings (sentence-transformers + blend) | 🟡 | code path in `retrieval.py` | Untested here (optional dependency not installed). FAISS/Chroma not used (numpy cosine instead). |

@@ -1,0 +1,60 @@
+{
+  "verdict": "ok",
+  "topics": [
+    {
+      "topic": "spare part availability",
+      "term_support": 1.0,
+      "best_retrieval_score": 0.116,
+      "status": "supported",
+      "evidence": [
+        "procurement_policy.md#p1-4",
+        "urgent_orders_and_logistics.txt#p1-3"
+      ]
+    },
+    {
+      "topic": "pricing",
+      "term_support": 1.0,
+      "best_retrieval_score": 0.159,
+      "status": "supported",
+      "evidence": [
+        "supplier_terms_agreement.pdf#p1-6",
+        "supplier_terms_agreement.pdf#p1-4"
+      ]
+    },
+    {
+      "topic": "supplier terms",
+      "term_support": 1.0,
+      "best_retrieval_score": 0.125,
+      "status": "supported",
+      "evidence": [
+        "supplier_terms_agreement.pdf#p1-5",
+        "supplier_terms_agreement.pdf#p1-2"
+      ]
+    },
+    {
+      "topic": "lead times",
+      "term_support": 1.0,
+      "best_retrieval_score": 0.11,
+      "status": "supported",
+      "evidence": [
+        "urgent_orders_and_logistics.txt#p1-5",
+        "supplier_terms_agreement.pdf#p1-4"
+      ]
+    },
+    {
+      "topic": "total order costs",
+      "term_support": 1.0,
+      "best_retrieval_score": 0.094,
+      "status": "supported",
+      "evidence": [
+        "supplier_terms_agreement.pdf#p1-5",
+        "procurement_policy.md#p1-1"
+      ]
+    }
+  ],
+  "unsupported": [],
+  "partial": [],
+  "supported_fraction": 1.0,
+  "limitation_statement": "Every requested topic has at least some supporting evidence. This check is lexical, so it cannot prove that the documents answer every individual question within a topic.",
+  "method": "deterministic topic extraction + IDF term-support + retrieval score"
+}

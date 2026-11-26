@@ -1,0 +1,16 @@
+Urgent Orders and Logistics Guide
+
+Express Shipping
+Air freight is available for urgent orders and normally delivers to major ports within 72 hours of dispatch. Express air freight carries a surcharge of 25 percent of the order value. Sea freight is used for all non-urgent orders and takes 14 to 28 days depending on the destination port.
+
+Delivery to Vessels
+Deliveries are made to the port agent, who forwards parts to the vessel. The vessel must send its estimated time of arrival to the supplier at least 5 working days before the port call. If the vessel changes port, the supplier must be notified within 24 hours.
+
+Customs and Documentation
+Each shipment must include a commercial invoice, a packing list and the manufacturer's certificate of conformity. Missing documents can delay customs clearance by up to 7 working days. Spare parts for vessels in transit are shipped under bond and are exempt from import duty.
+
+Inspection on Receipt
+The chief engineer must inspect all received parts within 3 working days of delivery. Damaged or incorrect parts must be reported to the supplier within 5 working days to remain eligible for return.
+
+Stock Visibility
+The central stores team updates onboard stock quantities every month. Items with a stock quantity of 0 in the catalogue are on back order and ship according to the lead time shown for the item.
